@@ -39,6 +39,7 @@ export const SlotContentNode = Node.create({
     content: 'slotContentNode*',
     selectable: false,
     draggable: true, // 启用拖拽
+    isolating: true,
   
     addAttributes() {
       return {
@@ -67,6 +68,7 @@ export const SlotContentNode = Node.create({
     content: 'slotNode+',
     topNode: true,
     selectable: false,
+    isolating: true,
     
     parseHTML() {
       return [{ tag: 'div[data-type="scriptDoc"]' }]

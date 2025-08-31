@@ -11,8 +11,8 @@ export const SlotContentNodeComponent = () => {
       style={{
         border: '2px solid #e2e8f0',
         borderRadius: '8px',
-        padding: '12px',
-        margin: '8px 0',
+        padding: '8px',
+        margin: '4px 0',
         backgroundColor: '#f7fafc',
         position: 'relative',
         transition: 'all 0.2s ease',
@@ -26,7 +26,7 @@ export const SlotContentNodeComponent = () => {
         style={{
           position: 'absolute',
           top: '4px',
-          left: '4px',
+          right: '4px',
           width: '16px',
           height: '16px',
           backgroundColor: '#cbd5e0',
@@ -44,8 +44,8 @@ export const SlotContentNodeComponent = () => {
       <NodeViewContent 
         className="slot-content-node-content"
         style={{
-          marginLeft: '24px',
-          minHeight: '40px',
+          marginRight: '24px',
+          minHeight: '32px',
           outline: 'none',
         }}
       />
@@ -81,14 +81,39 @@ export const SlotNodeComponent = (props: any) => {
       style={{
         border: '2px dashed #cbd5e0',
         borderRadius: '12px',
-        padding: '16px',
-        margin: '16px 0',
+        padding: '12px',
+        margin: '8px 0',
         backgroundColor: '#f8fafc',
         position: 'relative',
         transition: 'all 0.3s ease',
-        minHeight: '80px',
+        minHeight: '64px',
       }}
     >
+      {/* 左侧拖拽把手 */}
+      <div 
+        className="drag-handle" 
+        contentEditable={false} 
+        draggable="true" 
+        data-drag-handle 
+        style={{
+          position: 'absolute',
+          top: '4px',
+          left: '4px',
+          width: '16px',
+          height: '16px',
+          backgroundColor: '#cbd5e0',
+          borderRadius: '4px',
+          cursor: 'grab',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          fontSize: '10px',
+          color: '#4a5568',
+        }}
+      >
+        ⋮⋮
+      </div>
+
       {/* 只有"空"时才渲染删除按钮 */}
       {isEmpty && (
         <div
@@ -110,8 +135,9 @@ export const SlotNodeComponent = (props: any) => {
       <NodeViewContent
         className="slot-node-content"
         style={{
-          paddingTop: isEmpty ? '24px' : 0,
-          minHeight: '40px',
+          paddingTop: isEmpty ? '20px' : 0,
+          paddingLeft: '24px',
+          minHeight: '32px',
         }}
       />
     </NodeViewWrapper>

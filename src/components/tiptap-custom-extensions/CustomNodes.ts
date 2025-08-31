@@ -6,7 +6,7 @@ import { ReactNodeViewRenderer } from '@tiptap/react'
 export const SlotContentNode = Node.create({
     name: 'slotContentNode',
     group: 'block',
-    content: 'paragraph*',
+    content: 'paragraph',
     selectable: true,
     draggable: true, // 启用拖拽
   

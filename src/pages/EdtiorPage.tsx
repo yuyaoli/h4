@@ -69,19 +69,30 @@ function EditorView() {
 
 export default function EditorPage() {
   return (
-
-    <Box
-      p={6}                // 相当于 padding: 24px
-      border="1px solid #e2e8f0"
-      borderRadius="8px"
-      data-type="scriptDoc" // ✅ 保持你的 data-attr
-      minWidth="600px"
-      textAlign="left"
-      shadow="md"
-      height = "auto"
-    >
-      <EditorView />
-    </Box>
-
+    <>
+      <style>
+        {`
+          /* 隐藏 textarea 和 contenteditable 的默认黑框 */
+          textarea:focus,
+          [contenteditable="true"]:focus {
+            outline: none;
+            box-shadow: none; /* 可选，去掉阴影 */
+          }
+        `}
+      </style>
+      <Box
+        p={6}                // 相当于 padding: 24px
+        border="1px solid #e2e8f0"
+        borderRadius="8px"
+        data-type="scriptDoc" // ✅ 保持你的 data-attr
+        minWidth="600px"
+        textAlign="left"
+        shadow="md"
+        height = "auto"
+        overflow="auto"
+      >
+        <EditorView />
+      </Box>
+    </>
   )
 }

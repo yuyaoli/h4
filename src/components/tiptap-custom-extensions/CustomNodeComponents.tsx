@@ -63,17 +63,20 @@ function handleClick() {
 export const SlotNodeComponent = (props: any) => {
   const { editor, getPos, node } = props
 
+  // 判空：没有子节点，或整棵子树没有任何可见文本
+  const isEmpty =
+    node.childCount === 0 ||
+    (node.textContent ?? '').trim().length === 0
+
   const handleDelete = () => {
-    if (editor) {
-      // 当前 node 在文档中的位置
-      const pos = getPos()
-      // 删除从 pos 到 pos + node.nodeSize
-      editor.chain().focus().deleteRange({ from: pos, to: pos + node.nodeSize }).run()
-    }
+    if (!editor) return
+    const from = getPos()
+    const to = from + node.nodeSize
+    editor.chain().focus().deleteRange({ from, to }).run()
   }
-  
+
   return (
-    <NodeViewWrapper 
+    <NodeViewWrapper
       className="slot-node"
       style={{
         border: '2px dashed #cbd5e0',
@@ -86,23 +89,28 @@ export const SlotNodeComponent = (props: any) => {
         minHeight: '80px',
       }}
     >
-      {/* 删除按钮 */}
-      <div contentEditable={false} style={{ position: 'absolute', top: 4, right: 4 }}>
-        <Button
-          size="xs"
-          colorScheme="red"
-          onMouseDown={(e) => e.preventDefault()} // 避免点击时光标乱跳
-          onClick={handleDelete}
+      {/* 只有"空"时才渲染删除按钮 */}
+      {isEmpty && (
+        <div
+          contentEditable={false}
+          style={{ position: 'absolute', top: 4, right: 4 }}
         >
-          删除
-        </Button>
-      </div>
+          <Button
+            size="xs"
+            colorScheme="red"
+            onMouseDown={(e) => e.preventDefault()} // 避免光标跳动
+            onClick={handleDelete}
+          >
+            删除
+          </Button>
+        </div>
+      )}
 
-      {/* 可编辑区域 */}
-      <NodeViewContent 
+      {/* 有按钮时给内容区留出头部空间；没有按钮则不留空行 */}
+      <NodeViewContent
         className="slot-node-content"
         style={{
-          paddingTop: '24px',
+          paddingTop: isEmpty ? '24px' : 0,
           minHeight: '40px',
         }}
       />

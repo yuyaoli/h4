@@ -48,6 +48,6 @@ export const useEditorStore = create<EditorStore>()(
       },
       setContent: (json) => set({ content: json }),
     }),
-    { name: "local-script7" } // localStorage key
+    { name: "local-script9" } // localStorage key
   )
 )

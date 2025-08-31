@@ -60,7 +60,17 @@ function handleClick() {
     }
   }
 
-export const SlotNodeComponent = () => {
+export const SlotNodeComponent = (props: any) => {
+  const { editor, getPos, node } = props
+
+  const handleDelete = () => {
+    if (editor) {
+      // 当前 node 在文档中的位置
+      const pos = getPos()
+      // 删除从 pos 到 pos + node.nodeSize
+      editor.chain().focus().deleteRange({ from: pos, to: pos + node.nodeSize }).run()
+    }
+  }
   
   return (
     <NodeViewWrapper 
@@ -76,10 +86,19 @@ export const SlotNodeComponent = () => {
         minHeight: '80px',
       }}
     >
+      {/* 删除按钮 */}
+      <div contentEditable={false} style={{ position: 'absolute', top: 4, right: 4 }}>
+        <Button
+          size="xs"
+          colorScheme="red"
+          onMouseDown={(e) => e.preventDefault()} // 避免点击时光标乱跳
+          onClick={handleDelete}
+        >
+          删除
+        </Button>
+      </div>
 
-      <Button onClick={handleClick}>
-        删除
-      </Button>
+      {/* 可编辑区域 */}
       <NodeViewContent 
         className="slot-node-content"
         style={{

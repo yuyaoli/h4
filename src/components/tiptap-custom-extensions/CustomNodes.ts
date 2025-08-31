@@ -69,11 +69,11 @@ export const SlotContentNode = Node.create({
     selectable: false,
     
     parseHTML() {
-      return [{ tag: 'div' }]
+      return [{ tag: 'div[data-type="scriptDoc"]' }]
     },
     
     renderHTML() {
-      return ['div', 0]
+      return ['div', { 'data-type': 'scriptDoc' }, 0]
     },
   })
   

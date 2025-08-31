@@ -11,12 +11,43 @@ export type EditorStore = {
 export const useEditorStore = create<EditorStore>()(
   persist(
     (set) => ({
-      content: `
-  <h1>Hello World</h1>
-  <p>This is a paragraph</p>
-  `,
+      content: {
+        type: 'scriptDoc',
+        content: [
+          {
+            type: 'slotNode',
+            attrs: { slotId: 'slot1' },
+            content: [
+              {
+                type: 'slotContentNode',
+                attrs: { level: 'H1' },
+                content: [
+                  {
+                    type: 'paragraph',
+                    content: [
+                      { type: 'text', text: 'Hello World' }
+                    ]
+                  }
+                ]
+              },
+              {
+                type: 'slotContentNode',
+                attrs: { level: 'H2' },
+                content: [
+                  {
+                    type: 'paragraph',
+                    content: [
+                      { type: 'text', text: 'This is a paragraph' }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
       setContent: (json) => set({ content: json }),
     }),
-    { name: "local-script6" } // localStorage key
+    { name: "local-script7" } // localStorage key
   )
 )

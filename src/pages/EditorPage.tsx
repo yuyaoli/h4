@@ -12,6 +12,7 @@ import { useEditorStore, type NodeInfo } from "../store/EditorStore"
 import { useEditor, EditorContent, EditorContext, useCurrentEditor } from "@tiptap/react"
 import { BubbleMenu } from "@tiptap/react/menus"
 import {Button,Box,HStack,VStack,Text,Badge,IconButton,Checkbox} from "@chakra-ui/react"
+import { toaster} from "@/components/ui/toaster"
 import { useMemo, useEffect, useState } from "react"
 import { ToolBarButton, BubbleMenuButton } from "@/components/ui/Buttons"
 import History from '@tiptap/extension-history'
@@ -442,6 +443,27 @@ function EditorView() {
   
     let innerContent = slice.content.toJSON()
   
+    // 🚩 检查是否包含slotNode，如果包含则弹出提示并返回
+    const containsSlotNode = (content: any[]): boolean => {
+      if (!Array.isArray(content)) return false
+      return content.some(item => {
+        if (item.type === 'slotNode') return true
+        if (item.content && Array.isArray(item.content)) {
+          return containsSlotNode(item.content)
+        }
+        return false
+      })
+    }
+    
+    if (containsSlotNode(Array.isArray(innerContent) ? innerContent : [innerContent])) {
+      toaster.create({
+        type: "error",
+        title: "操作失败",
+        description: "操作不支持跨Slot节点",
+      })
+      return  // 只返回，阻止继续执行
+    }
+
     // 🚩 如果全是 inline，就包一层 paragraph
     const allInline = slice.content.childCount > 0 &&
       [...Array(slice.content.childCount).keys()]
@@ -455,19 +477,53 @@ function EditorView() {
       }]
     }
 
+    // 🚩 处理跨越多个SlotContent的情况，合并内容
+    const mergedContent: any[] = []
+    
+    // 遍历选中的内容，如果有多个slotContentNode，将它们的内容合并
+    if (Array.isArray(innerContent)) {
+      for (const item of innerContent) {
+        if (item.type === 'slotContentNode') {
+          // 如果是slotContentNode，提取其内容并合并
+          if (item.content && Array.isArray(item.content)) {
+            mergedContent.push(...item.content)
+          }
+        } else {
+          // 其他类型的节点直接添加
+          mergedContent.push(item)
+        }
+      }
+    }
+
+    // 如果有合并的内容，使用合并后的内容；否则使用原始内容
+    const finalContent = mergedContent.length > 0 ? mergedContent : innerContent
+
+    // 确保内容是有效的块级节点数组
+    const validContent = Array.isArray(finalContent) ? finalContent : [finalContent]
+    
+    // 过滤掉无效的内容，确保只包含有效的块级节点
+    const filteredContent = validContent.filter(item => {
+      return item && typeof item === 'object' && item.type && 
+             ['paragraph', 'heading', 'blockquote', 'codeBlock', 'bulletList', 'orderedList'].includes(item.type)
+    })
+
+    // 如果没有有效内容，创建一个默认的段落
+    const safeContent = filteredContent.length > 0 ? filteredContent : [{
+      type: 'paragraph',
+      content: [{ type: 'text', text: '新内容' }]
+    }]
+
     const slotId = `slot-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`
     const nodeId = `node-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`
     const contentId = `content-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`
   
     editor.chain().focus().insertContent({
-
         type: 'slotContentNode',
         attrs: { 
           level, 
           nodeId: contentId 
         },
-        content: innerContent
-  
+        content: safeContent
     }).run()
   }
 
@@ -565,6 +621,7 @@ function EditorView() {
           )}
         </Box>
       </Box>
+
     </EditorContext.Provider>
   )
 }

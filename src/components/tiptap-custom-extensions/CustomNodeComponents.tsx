@@ -162,19 +162,23 @@ export const SlotNodeComponent = (props: any) => {
       <Input
         contentEditable={false}  // 防止与TipTap编辑器冲突
         value={localTitle}
-        color = "gray.700"
         fontSize="18px"
+        fontWeight="bold"
         onChange={handleTitleChange}
         onBlur={handleTitleBlur}
         placeholder="输入Slot标题..."
         size="sm"
-        bg="white"
-        borderColor="gray.200"
+        border="none"
         _focus={{
-          borderColor: "blue.400",
-          boxShadow: "0 0 0 1px #3182ce"
+          border: "none",
+          boxShadow: "none"
+        }}
+        _hover={{
+          border: "none",
+          boxShadow: "none"
         }}
         mb={1}
+        width="auto"
       />
 
       <div 

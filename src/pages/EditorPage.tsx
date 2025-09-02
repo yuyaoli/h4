@@ -282,7 +282,7 @@ function SmartSidebar() {
       border="1px solid"
       borderColor="gray.300"
       p={4}
-      minW="200px"
+      minW="300px"
 
       background="white"
       borderRadius="8px"
@@ -296,7 +296,7 @@ function SmartSidebar() {
         </Text>
         
         <Box>
-          <VStack gap={1} align="stretch">
+          <VStack gap={1} align="stretch" fontSize="12px">
             {nodeList.length === 0 ? (
               <Text fontSize="sm" color="gray.500" textAlign="center" py={4}>
                 暂无Slot节点
@@ -305,7 +305,7 @@ function SmartSidebar() {
               nodeList.map((node) => (
                 <Box 
                   key={node.id}
-                  p={3}
+                  p={2}
                   bg={currentNodeId === node.id ? 'blue.50' : 'white'}
 
                   borderColor={currentNodeId === node.id ? 'blue.200' : 'gray.200'}
@@ -318,7 +318,7 @@ function SmartSidebar() {
                   }}
                   onClick={() => jumpToNode(node)}
                 >
-                  <HStack gap={1} align="stretch" w="100%" fontSize="16px">
+                  <HStack gap={1} align="stretch" w="100%">
                     {(() => {
                       if (editor) {
                         const editorNode = editor.state.doc.nodeAt(node.position)

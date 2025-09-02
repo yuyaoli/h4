@@ -16,6 +16,11 @@ export const SlotContentNode = Node.create({
           default: 'H1',
           parseHTML: el => el.getAttribute('content-level') || 'H1',
           renderHTML: attrs => ({ 'content-level': attrs.level }),
+        },
+        nodeId: {
+          default: null,
+          parseHTML: el => el.getAttribute('data-node-id'),
+          renderHTML: attrs => attrs.nodeId ? { 'data-node-id': attrs.nodeId } : {},
         }
       }
     },
@@ -27,6 +32,7 @@ export const SlotContentNode = Node.create({
     renderHTML({ HTMLAttributes }) {
       return ['div', mergeAttributes(HTMLAttributes, { 'data-type': 'slotContentNode' }), 0]
     },
+    
     addNodeView() {
       return ReactNodeViewRenderer(SlotContentNodeComponent)
     },
@@ -47,6 +53,16 @@ export const SlotContentNode = Node.create({
           default: null,
           parseHTML: el => el.getAttribute('data-slot-id'),
           renderHTML: attrs => attrs.slotId ? { 'data-slot-id': attrs.slotId } : {},
+        },
+        nodeId: {
+          default: null,
+          parseHTML: el => el.getAttribute('data-node-id'),
+          renderHTML: attrs => attrs.nodeId ? { 'data-node-id': attrs.nodeId } : {},
+        },
+        slotTitle: {
+          default: "新Slot*",
+          parseHTML: el => el.getAttribute('data-slot-title'),
+          renderHTML: attrs => attrs.slotTitle ? { 'data-slot-title': attrs.slotTitle } : {},
         }
       }
     },
@@ -58,6 +74,7 @@ export const SlotContentNode = Node.create({
     renderHTML({ HTMLAttributes }) {
       return ['div', mergeAttributes(HTMLAttributes, { 'data-type': 'slotNode' }), 0]
     },
+    
     addNodeView() {
       return ReactNodeViewRenderer(SlotNodeComponent)
     },
@@ -70,12 +87,22 @@ export const SlotContentNode = Node.create({
     selectable: false,
     isolating: true,
     
+    addAttributes() {
+      return {
+        nodeId: {
+          default: null,
+          parseHTML: el => el.getAttribute('data-node-id'),
+          renderHTML: attrs => attrs.nodeId ? { 'data-node-id': attrs.nodeId } : {},
+        }
+      }
+    },
+    
     parseHTML() {
       return [{ tag: 'div[data-type="scriptDoc"]' }]
     },
     
-    renderHTML() {
-      return ['div', { 'data-type': 'scriptDoc' }, 0]
+    renderHTML({ HTMLAttributes }) {
+      return ['div', mergeAttributes(HTMLAttributes, { 'data-type': 'scriptDoc' }), 0]
     },
   })
   

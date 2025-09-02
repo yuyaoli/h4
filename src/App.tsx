@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import EditorPage from './pages/EdtiorPage'
+import EditorPage from './pages/EditorPage'
 import './App.css'
 
 function App() {

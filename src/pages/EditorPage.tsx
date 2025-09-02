@@ -506,7 +506,7 @@ function EditorView() {
                 display: none !important;
               }
               [data-visible-levels*='"H2":false'] [content-level="H2"] {
-          
+                display: none !important;
               }
               [data-visible-levels*='"H3":false'] [content-level="H3"] {
                 display: none !important;

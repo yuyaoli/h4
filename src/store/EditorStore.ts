@@ -70,6 +70,6 @@ export const useEditorStore = create<EditorStore>()(
       currentNodeId: null,
       setCurrentNodeId: (id) => set({ currentNodeId: id }),
     }),
-    { name: "local-script16" } // localStorage key
+    { name: "local-script20" } // localStorage key
   )
 )

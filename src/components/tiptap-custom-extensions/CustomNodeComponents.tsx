@@ -18,6 +18,18 @@ export const SlotContentNodeComponent = (props: any) => {
         position: 'relative',
         transition: 'all 0.2s ease',
       }}
+      onMouseEnter={(e: React.MouseEvent<HTMLDivElement>) => {
+        const dragHandle = e.currentTarget.querySelector('.drag-handle') as HTMLElement
+        if (dragHandle) {
+          dragHandle.style.opacity = '1'
+        }
+      }}
+      onMouseLeave={(e: React.MouseEvent<HTMLDivElement>) => {
+        const dragHandle = e.currentTarget.querySelector('.drag-handle') as HTMLElement
+        if (dragHandle) {
+          dragHandle.style.opacity = '0'
+        }
+      }}
     >
       <Box
         className="drag-handle" 
@@ -27,20 +39,27 @@ export const SlotContentNodeComponent = (props: any) => {
         style={{
           position: 'absolute',
           top: '4px',
-          right: '4px',
-          width: '16px',
-          height: '16px',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          width: '32px',
+          height: '12px',
           backgroundColor: '#cbd5e0',
-          borderRadius: '4px',
+          borderRadius: '6px',
           cursor: 'grab',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          fontSize: '10px',
+          fontSize: '8px',
           color: '#4a5568',
+          opacity: 0,
+          transition: 'opacity 0.2s ease',
         }}
       >
-        ⋮⋮
+       <svg width="24" height="8" viewBox="0 0 24 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+         <circle cx="4" cy="4" r="1.5" fill="currentColor"/>
+         <circle cx="12" cy="4" r="1.5" fill="currentColor"/>
+         <circle cx="20" cy="4" r="1.5" fill="currentColor"/>
+       </svg>
       </Box>
       
       <Box style={{ display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
@@ -126,6 +145,18 @@ export const SlotNodeComponent = (props: any) => {
         transition: 'all 0.3s ease',
         minHeight: '64px',
       }}
+      onMouseEnter={(e: React.MouseEvent<HTMLDivElement>) => {
+        const dragHandle = e.currentTarget.querySelector('.drag-handle') as HTMLElement
+        if (dragHandle) {
+          dragHandle.style.opacity = '1'
+        }
+      }}
+      onMouseLeave={(e: React.MouseEvent<HTMLDivElement>) => {
+        const dragHandle = e.currentTarget.querySelector('.drag-handle') as HTMLElement
+        if (dragHandle) {
+          dragHandle.style.opacity = '0'
+        }
+      }}
     >
       {/* Slot标题输入框 */}
       <Input
@@ -153,21 +184,28 @@ export const SlotNodeComponent = (props: any) => {
         data-drag-handle 
         style={{
           position: 'absolute',
-          top: '4px',
-          left: '4px',
-          width: '16px',
-          height: '16px',
+          top: '8px',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          width: '24px',
+          height: '24px',
           backgroundColor: '#cbd5e0',
-          borderRadius: '4px',
+          borderRadius: '6px',
           cursor: 'grab',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          fontSize: '10px',
+          fontSize: '12px',
           color: '#4a5568',
+          opacity: '0',
+          transition: 'opacity 0.2s ease',
         }}
       >
-        ⋮⋮
+        <svg width="24" height="8" viewBox="0 0 24 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="4" cy="4" r="1.5" fill="currentColor"/>
+          <circle cx="12" cy="4" r="1.5" fill="currentColor"/>
+          <circle cx="20" cy="4" r="1.5" fill="currentColor"/>
+        </svg>
       </div>
 
       {/* 只有"空"时才渲染删除按钮 */}
@@ -199,7 +237,6 @@ export const SlotNodeComponent = (props: any) => {
         className="slot-node-content"
         
         style={{
-          paddingTop: isEmpty ? '20px' : 0,
           paddingLeft: '24px',
           minHeight: '32px',
           color: '#111111',

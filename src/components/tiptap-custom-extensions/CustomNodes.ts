@@ -6,7 +6,7 @@ import { ReactNodeViewRenderer } from '@tiptap/react'
 export const SlotContentNode = Node.create({
     name: 'slotContentNode',
     group: 'block',
-    content: 'paragraph',
+    content: 'paragraph+',
     selectable: true,
     draggable: true, // 启用拖拽
   
@@ -24,7 +24,18 @@ export const SlotContentNode = Node.create({
         }
       }
     },
-  
+    addKeyboardShortcuts() {
+        return {
+          Enter: () => {
+            this.editor.commands.insertContent('<p></p>')
+            return true // 放行默认行为
+          },
+          Tab: () => {
+            this.editor.commands.toggleTextAlign('center')
+            return true
+          },
+        }
+      },
     parseHTML() {
       return [{ tag: 'div[data-type="slotContentNode"]' }]
     },

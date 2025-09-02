@@ -15,6 +15,7 @@ import {Button,Box,HStack,VStack,Text,Badge,IconButton,Checkbox} from "@chakra-u
 import { useMemo, useEffect, useState } from "react"
 import { ToolBarButton, BubbleMenuButton } from "@/components/ui/Buttons"
 import History from '@tiptap/extension-history'
+import TextAlign from '@tiptap/extension-text-align'
 //更多按钮
 
 
@@ -374,7 +375,11 @@ function EditorView() {
       ScriptDoc, TiptapText, Paragraph, 
       Bold, Italic, Underline, 
       Strike,Highlight.configure({ multicolor: true }),
-      History],
+      History,
+      TextAlign.configure({
+        types: ['paragraph'],
+      }),
+    ],
     []
   )
   
@@ -470,7 +475,7 @@ function EditorView() {
                 display: none !important;
               }
               [data-visible-levels*='"H2":false'] [content-level="H2"] {
-                display: none !important;
+          
               }
               [data-visible-levels*='"H3":false'] [content-level="H3"] {
                 display: none !important;
@@ -536,7 +541,7 @@ function EditorView() {
 export default function EditorPage() {
   return (
 
-    <Box bg="gray.50" h="100vh" borderRadius="16px">
+    <Box bg="gray.50" h="100vh-50px" width="100%" borderRadius="16px">
       <style>
         {`
          /* 页面整体背景色 */
@@ -560,6 +565,7 @@ export default function EditorPage() {
           
           .ProseMirror p {
             margin: 0.5em 0;
+            overflow-wrap: anywhere; 
           }
           /* 选中文本的颜色样式 */
           .ProseMirror ::selection {

@@ -142,8 +142,8 @@ function Toolbar({ viewLevels, onToggleLevel }: {
             bg="gray.200"
           />
           
-          <Text fontSize="sm" fontWeight="medium" color="gray.600">
-            H5
+          <Text fontSize="sm" fontWeight="bold" color="gray.600">
+          Yade H5
           </Text>
         </HStack>
 

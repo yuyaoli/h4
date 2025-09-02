@@ -164,6 +164,7 @@ export const SlotNodeComponent = (props: any) => {
         value={localTitle}
         fontSize="18px"
         fontWeight="bold"
+        color="gray.700"
         onChange={handleTitleChange}
         onBlur={handleTitleBlur}
         placeholder="输入Slot标题..."

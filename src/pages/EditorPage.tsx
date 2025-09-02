@@ -7,7 +7,7 @@ import Italic from '@tiptap/extension-italic'
 import Underline from '@tiptap/extension-underline'
 import Strike from '@tiptap/extension-strike'
 import Highlight from '@tiptap/extension-highlight'
-
+import { Editor } from "@tiptap/core"
 import { useEditorStore, type NodeInfo } from "../store/EditorStore"
 import { useEditor, EditorContent, EditorContext, useCurrentEditor } from "@tiptap/react"
 import { BubbleMenu } from "@tiptap/react/menus"
@@ -16,6 +16,7 @@ import { useMemo, useEffect, useState } from "react"
 import { ToolBarButton, BubbleMenuButton } from "@/components/ui/Buttons"
 import History from '@tiptap/extension-history'
 import TextAlign from '@tiptap/extension-text-align'
+import { validateImportedDocument } from "@/utils/ScriptValidate"
 //更多按钮
 
 
@@ -50,6 +51,58 @@ function Toolbar({ viewLevels, onToggleLevel }: {
       }
     }
   }
+  const handleExportJSON = () => {
+    if (editor) {
+      const content = editor.getJSON()
+      const jsonString = JSON.stringify(content, null, 2)
+      const blob = new Blob([jsonString], { type: 'application/json' })
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = `editor-content-${new Date().toISOString().slice(0, 19).replace(/:/g, '-')}.json`
+      document.body.appendChild(a)
+      a.click()
+      document.body.removeChild(a)
+      URL.revokeObjectURL(url)
+    }
+  }
+  const handleImportJSON = () => {
+    if (!editor) return
+    
+    const input = document.createElement('input')
+    input.type = 'file'
+    input.accept = '.json'
+    input.onchange = async (e) => {
+      const file = (e.target as HTMLInputElement).files?.[0]
+      if (!file) return
+      
+      const reader = new FileReader()
+      reader.onload = async (event) => {
+        try {
+          const jsonContent = JSON.parse(event.target?.result as string)
+          
+          // 使用简化的校验逻辑：先校验新版本，如果不是就转换后再校验
+          const validation = await validateImportedDocument(jsonContent)
+          
+          if (!validation.success) {
+            alert(`导入失败：${validation.error}`)
+            return
+          }
+          
+          // 校验通过，设置内容
+          editor.commands.setContent(validation.data)
+          alert(validation.message || 'JSON文档导入成功！')
+          
+        } catch (error) {
+          console.error('JSON解析错误:', error)
+          alert('JSON文件格式错误，请检查文件内容')
+        }
+      }
+      reader.readAsText(file)
+    }
+    input.click()
+  }
+
   const handleBold = () => {
     if (editor) {
       editor.commands.toggleBold()
@@ -128,6 +181,8 @@ function Toolbar({ viewLevels, onToggleLevel }: {
 
         {/* 右侧：Slot节点操作 */}
         <HStack gap={3}>
+          <ToolBarButton onClick={() => handleImportJSON()} label="导入JSON"/>
+          <ToolBarButton onClick={() => handleExportJSON()} label="导出JSON"/>
           <ToolBarButton
             onClick={handleAddSlot}
             label="+ 添加Slot"
@@ -333,30 +388,6 @@ function SmartSidebar() {
   
 }
 
-// 编辑器控制按钮
-function EditorControls() {
-  const { editor } = useCurrentEditor()
-  
-  return (
-    <HStack gap={2} mb={4}>
-      <Button onClick={() => {
-        if (editor) {
-          console.log(editor.getJSON())
-        }
-      }}>
-        打印内容
-      </Button>
-      
-      <Button onClick={() => {
-        if (editor) {
-          editor.commands.setContent('')
-        }
-      }}>
-        清空编辑器
-      </Button>
-    </HStack>
-  )
-}
 
 // 主编辑器视图
 function EditorView() {
@@ -366,9 +397,9 @@ function EditorView() {
   const [viewLevels, setViewLevels] = useState({
     H1: true,
     H2: true,
-    H3: false,
-    H4: false,
-    H5: false
+    H3: true,
+    H4: true,
+    H5: true
   })
   const extensions = useMemo(
     () => [SlotContentNode, SlotNode, 

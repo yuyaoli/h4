@@ -243,7 +243,7 @@ function SmartSidebar() {
       // 滚动到视图中 - 使用DOM方法
       const domNode = editor.view.nodeDOM(nodeInfo.position)
       if (domNode && domNode instanceof Element) {
-        domNode.scrollIntoView({ behavior: 'smooth', block: 'center' })
+        domNode.scrollIntoView({ behavior: 'smooth', block: 'start' })
       }
       
       // 设置当前节点ID
